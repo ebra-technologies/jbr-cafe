@@ -1,0 +1,1614 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JBR CAFE — Specialty Coffee &amp; Desserts | Riffa, Bahrain</title>
+
+  <!-- Google Fonts: Inter (English) & Noto Sans Arabic (Arabic) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            alabaster: '#FAF8F5',
+            espresso: '#1C1917',
+            caramel: '#B45309',
+            caramelLight: '#FEF3C7',
+          },
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans Arabic', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          boxShadow: {
+            'soft': '0 4px 20px -2px rgba(28, 25, 23, 0.06)',
+            'card': '0 10px 30px -5px rgba(28, 25, 23, 0.08)',
+            'float': '0 12px 32px -4px rgba(28, 25, 23, 0.16)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Clean custom utilities & scrollbar hiding for horizontal pill bars */
+    body {
+      background-color: #FAF8F5;
+      color: #1C1917;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* Smooth modal & drawer transitions */
+    .fade-in {
+      animation: fadeIn 0.2s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* Image fallback gradient */
+    .img-fallback {
+      background: linear-gradient(135deg, #F5EFE6 0%, #E7DCCB 100%);
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-amber-100 selection:text-espresso pb-24 md:pb-0">
+
+  <!-- ==================== STICKY NAVIGATION HEADER ==================== -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-stone-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Brand Identity -->
+      <a href="#top" class="flex items-center gap-2.5 group shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-espresso text-white flex items-center justify-center font-bold text-sm tracking-tight shadow-sm group-hover:bg-caramel transition-colors">
+          JBR
+        </div>
+        <div class="leading-tight">
+          <div class="font-bold text-base tracking-tight text-espresso flex items-center gap-2">
+            <span>JBR CAFE</span>
+            <span id="live-status-badge" class="inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded-full bg-stone-100 text-stone-600">
+              <span class="w-1.5 h-1.5 rounded-full bg-stone-400"></span>
+              <span>...</span>
+            </span>
+          </div>
+          <p class="text-[11px] text-stone-500 hidden sm:block" data-i18n="locationShort">Riffa 935, Bahrain</p>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-stone-600">
+        <a href="#menu" class="hover:text-espresso transition-colors" data-i18n="navMenu">Menu</a>
+        <a href="#gallery" class="hover:text-espresso transition-colors" data-i18n="navGallery">Gallery</a>
+        <a href="#reviews" class="hover:text-espresso transition-colors" data-i18n="navReviews">Reviews</a>
+        <a href="#visit" class="hover:text-espresso transition-colors" data-i18n="navVisit">Visit &amp; Hours</a>
+      </nav>
+
+      <!-- Right Controls: Language Toggle, Quick Call, Cart -->
+      <div class="flex items-center gap-2">
+        <button id="lang-toggle" type="button" class="px-3 py-1.5 rounded-xl border border-stone-200 bg-alabaster hover:bg-stone-100 text-xs font-semibold text-espresso transition-colors">
+          عربي
+        </button>
+
+        <a href="tel:+97366759533" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-stone-200 bg-white hover:bg-stone-50 text-xs font-semibold text-espresso transition-colors" title="Call JBR CAFE">
+          <svg class="w-3.5 h-3.5 text-caramel" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
+          <span data-i18n="callBtn">Call</span>
+        </a>
+
+        <button id="open-cart-btn" type="button" class="relative inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-espresso hover:bg-stone-800 text-white text-xs sm:text-sm font-semibold shadow-sm transition-all">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007z"/></svg>
+          <span class="hidden sm:inline" data-i18n="cartBtn">Order</span>
+          <span id="header-cart-count" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-caramel text-white text-[11px] font-bold">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section id="top" class="relative overflow-hidden bg-white border-b border-stone-200/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-16">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <!-- Hero Left Copy -->
+        <div class="lg:col-span-7 space-y-6">
+          <!-- Badges Row -->
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 border border-amber-200/80 text-xs font-semibold text-caramel">
+              <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <span>4.6 / 5</span>
+              <span class="text-stone-500 font-normal">(74+ Google Reviews)</span>
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-alabaster border border-stone-200 text-xs font-medium text-stone-700">
+              <svg class="w-3.5 h-3.5 text-caramel" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg>
+              <span>3503, Riffa 935, Bahrain</span>
+            </span>
+          </div>
+
+          <!-- Headline -->
+          <div class="space-y-3">
+            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-espresso leading-[1.12]" data-i18n="heroTitle">
+              Specialty Coffee, Crafted Desserts &amp; Car-Side Service in Riffa.
+            </h1>
+            <p class="text-base sm:text-lg text-stone-600 max-w-2xl leading-relaxed" data-i18n="heroSubtitle">
+              Experience creamy signature lattes, rich Belgian hot chocolate, caramelized French toast, and warm cookies—enjoyed in our cozy café or delivered straight to your car.
+            </p>
+          </div>
+
+          <!-- Primary Quick-Action Communication Bar -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-1">
+            <!-- WhatsApp -->
+            <a href="https://wa.me/97366759533?text=Hello%20JBR%20CAFE%2C%20I%20would%20like%20to%20inquire%20about%20an%20order." target="_blank" rel="noopener noreferrer"
+               class="flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-[#25D366] hover:bg-[#20bd5a] text-white font-semibold text-sm shadow-sm transition-all">
+              <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zM12 2C6.486 2 2 6.486 2 12c0 1.766.463 3.493 1.341 5.01L2 22l5.125-1.318A9.956 9.956 0 0012 22c5.514 0 10-4.486 10-10S17.514 2 12 2z"/></svg>
+              <span data-i18n="whatsappBtn">WhatsApp</span>
+            </a>
+
+            <!-- SMS / Text Message -->
+            <a href="sms:+97366759533"
+               class="flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-espresso hover:bg-stone-800 text-white font-semibold text-sm shadow-sm transition-all">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 01-2.555-.337A5.972 5.972 0 015.41 20.97a5.969 5.969 0 01-.474-.065 4.48 4.48 0 00.978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25z"/></svg>
+              <span data-i18n="smsBtn">Text / SMS</span>
+            </a>
+
+            <!-- Direct Call -->
+            <a href="tel:+97366759533"
+               class="flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-alabaster hover:bg-stone-200/70 border border-stone-200 text-espresso font-semibold text-sm transition-all">
+              <svg class="w-4 h-4 text-caramel shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
+              <span data-i18n="callDirectBtn">Call Now</span>
+            </a>
+
+            <!-- Get Directions -->
+            <a href="https://maps.google.com/?q=JBR+CAFE+3503+Riffa+935+Bahrain" target="_blank" rel="noopener noreferrer"
+               class="flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-alabaster hover:bg-stone-200/70 border border-stone-200 text-espresso font-semibold text-sm transition-all">
+              <svg class="w-4 h-4 text-caramel shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 6.75V15m6-6v8.25m.503 3.498l4.875-2.437c.381-.19.622-.58.622-1.006V4.82c0-.836-.88-1.38-1.628-1.006l-3.869 1.934c-.317.159-.69.159-1.006 0L9.503 3.252a1.125 1.125 0 00-1.006 0L3.622 5.689C3.24 5.88 3 6.27 3 6.695V19.18c0 .836.88 1.38 1.628 1.006l3.869-1.934c.317-.159.69-.159 1.006 0l4.994 2.497c.317.158.69.158 1.006 0z"/></svg>
+              <span data-i18n="directionsBtn">Directions</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Hero Right Visual Card -->
+        <div class="lg:col-span-5">
+          <div class="relative rounded-3xl overflow-hidden shadow-card border border-stone-200/80 aspect-[4/3] sm:aspect-[16/11] lg:aspect-[4/4] img-fallback">
+            <img
+              src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1000&q=85"
+              alt="JBR CAFE Signature Latte Art"
+              class="w-full h-full object-cover"
+              onerror="this.style.display='none'"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-espresso/75 via-espresso/15 to-transparent"></div>
+            <div class="absolute bottom-4 inset-x-4 flex items-end justify-between gap-3 text-white">
+              <div>
+                <p class="text-xs uppercase tracking-wider text-amber-200 font-semibold" data-i18n="carSideTag">Order From Your Car</p>
+                <p class="text-base sm:text-lg font-bold" data-i18n="carSideTitle">Fast Curbside Delivery in Riffa</p>
+              </div>
+              <a href="#menu" class="shrink-0 px-4 py-2 rounded-xl bg-white text-espresso font-bold text-xs hover:bg-amber-50 transition-colors" data-i18n="exploreMenuBtn">
+                Order Now
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cafe Highlights Strip -->
+      <div class="mt-10 pt-8 border-t border-stone-200/70 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+        <div class="flex items-center gap-2.5 p-3 rounded-2xl bg-alabaster border border-stone-200/60">
+          <span class="w-8 h-8 rounded-xl bg-white flex items-center justify-center text-caramel shadow-sm text-sm">🚗</span>
+          <span class="text-xs font-semibold text-espresso" data-i18n="featCar">Car-Side Ordering</span>
+        </div>
+        <div class="flex items-center gap-2.5 p-3 rounded-2xl bg-alabaster border border-stone-200/60">
+          <span class="w-8 h-8 rounded-xl bg-white flex items-center justify-center text-caramel shadow-sm text-sm">☕</span>
+          <span class="text-xs font-semibold text-espresso" data-i18n="featDine">Dine-In &amp; Takeout</span>
+        </div>
+        <div class="flex items-center gap-2.5 p-3 rounded-2xl bg-alabaster border border-stone-200/60">
+          <span class="w-8 h-8 rounded-xl bg-white flex items-center justify-center text-caramel shadow-sm text-sm">🅿️</span>
+          <span class="text-xs font-semibold text-espresso" data-i18n="featPark">Free Lot &amp; Street Parking</span>
+        </div>
+        <div class="flex items-center gap-2.5 p-3 rounded-2xl bg-alabaster border border-stone-200/60">
+          <span class="w-8 h-8 rounded-xl bg-white flex items-center justify-center text-caramel shadow-sm text-sm">♿</span>
+          <span class="text-xs font-semibold text-espresso" data-i18n="featWheel">Wheelchair Accessible</span>
+        </div>
+        <div class="flex items-center gap-2.5 p-3 rounded-2xl bg-alabaster border border-stone-200/60 col-span-2 sm:col-span-1">
+          <span class="w-8 h-8 rounded-xl bg-white flex items-center justify-center text-caramel shadow-sm text-sm">💳</span>
+          <span class="text-xs font-semibold text-espresso" data-i18n="featPay">Apple Pay &amp; BenefitPay</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== INTERACTIVE MENU SECTION ==================== -->
+  <section id="menu" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+    <!-- Section Header -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+      <div>
+        <div class="inline-flex items-center gap-2 mb-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-caramel" data-i18n="menuEyebrow">Crafted Daily</span>
+          <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200/70" data-i18n="demoPricesTag">
+            Demo Prices · Bahrain Market (BHD)
+          </span>
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-espresso" data-i18n="menuTitle">Our Specialty Menu</h2>
+      </div>
+
+      <!-- Search Input -->
+      <div class="relative w-full md:w-80">
+        <svg class="w-4 h-4 text-stone-400 absolute top-1/2 -translate-y-1/2 start-3.5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/></svg>
+        <input
+          id="menu-search"
+          type="search"
+          placeholder="Search latte, French toast, cookie..."
+          class="w-full ps-10 pe-4 py-2.5 rounded-2xl bg-white border border-stone-200 text-sm text-espresso placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-caramel/25 focus:border-caramel transition-all"
+        />
+      </div>
+    </div>
+
+    <!-- Category Filter Pills -->
+    <div id="category-pills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-3 mb-6">
+      <!-- Rendered dynamically via JS -->
+    </div>
+
+    <!-- Menu Grid -->
+    <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      <!-- Rendered dynamically via JS -->
+    </div>
+
+    <!-- Empty Search State -->
+    <div id="menu-empty" class="hidden text-center py-14 bg-white rounded-3xl border border-stone-200/80">
+      <p class="text-base font-semibold text-espresso mb-1" data-i18n="noItemsTitle">No items match your search</p>
+      <p class="text-sm text-stone-500" data-i18n="noItemsSub">Try another keyword or switch categories.</p>
+    </div>
+  </section>
+
+  <!-- ==================== PHOTO GALLERY SECTION ==================== -->
+  <section id="gallery" class="bg-white border-y border-stone-200/70 py-12 sm:py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-8">
+        <span class="text-xs font-bold uppercase tracking-wider text-caramel" data-i18n="galleryEyebrow">Inside JBR CAFE</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-espresso mt-1" data-i18n="galleryTitle">Atmosphere, Brews &amp; Sweet Moments</h2>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
+        <div class="col-span-2 row-span-2 relative rounded-3xl overflow-hidden aspect-[4/3] md:aspect-auto md:h-full img-fallback group">
+          <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=900&q=85" alt="Cozy specialty cafe interior" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.style.display='none'" />
+          <div class="absolute bottom-3 start-3 px-3 py-1 rounded-full bg-white/90 backdrop-blur text-xs font-semibold text-espresso">Cozy Riffa Vibe</div>
+        </div>
+        <div class="relative rounded-3xl overflow-hidden aspect-square img-fallback group">
+          <img src="https://images.unsplash.com/photo-1484723091739-30a097e8f929?auto=format&fit=crop&w=600&q=85" alt="Caramelized French Toast" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.style.display='none'" />
+          <div class="absolute bottom-2.5 start-2.5 px-2.5 py-0.5 rounded-full bg-white/90 backdrop-blur text-[11px] font-semibold text-espresso">French Toast</div>
+        </div>
+        <div class="relative rounded-3xl overflow-hidden aspect-square img-fallback group">
+          <img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=600&q=85" alt="Freshly baked cookies" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.style.display='none'" />
+          <div class="absolute bottom-2.5 start-2.5 px-2.5 py-0.5 rounded-full bg-white/90 backdrop-blur text-[11px] font-semibold text-espresso">Warm Cookies</div>
+        </div>
+        <div class="relative rounded-3xl overflow-hidden aspect-square img-fallback group">
+          <img src="https://images.unsplash.com/photo-1542990253-0d0f5be5f0ed?auto=format&fit=crop&w=600&q=85" alt="Belgian Hot Chocolate" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.style.display='none'" />
+          <div class="absolute bottom-2.5 start-2.5 px-2.5 py-0.5 rounded-full bg-white/90 backdrop-blur text-[11px] font-semibold text-espresso">Hot Chocolate</div>
+        </div>
+        <div class="relative rounded-3xl overflow-hidden aspect-square img-fallback group">
+          <img src="https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=600&q=85" alt="Iced Spanish Latte" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.style.display='none'" />
+          <div class="absolute bottom-2.5 start-2.5 px-2.5 py-0.5 rounded-full bg-white/90 backdrop-blur text-[11px] font-semibold text-espresso">Iced Lattes</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== VERIFIED REVIEW HIGHLIGHTS ==================== -->
+  <section id="reviews" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-caramel" data-i18n="reviewsEyebrow">Guest Love</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-espresso mt-1" data-i18n="reviewsTitle">Rated 4.6 ★ on Google</h2>
+      </div>
+      <p class="text-sm text-stone-500">Based on 74+ local reviews in Riffa, Bahrain</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <div class="bg-white p-6 rounded-3xl border border-stone-200/80 shadow-soft flex flex-col justify-between">
+        <div>
+          <div class="flex items-center gap-1 text-caramel text-sm mb-3">★★★★★</div>
+          <p class="text-sm text-stone-700 leading-relaxed">"The creamy signature latte and smooth chocolate chunk cookie are unbeatable in Riffa. Super quick car-side service whenever I'm in a rush!"</p>
+        </div>
+        <div class="mt-5 pt-4 border-t border-stone-100 flex items-center justify-between text-xs text-stone-500">
+          <span class="font-semibold text-espresso">Ahmed M.</span>
+          <span>Car-Side Order</span>
+        </div>
+      </div>
+
+      <div class="bg-white p-6 rounded-3xl border border-stone-200/80 shadow-soft flex flex-col justify-between">
+        <div>
+          <div class="flex items-center gap-1 text-caramel text-sm mb-3">★★★★★</div>
+          <p class="text-sm text-stone-700 leading-relaxed">"Incredible caramelized French toast and the richest Belgian hot chocolate. Cozy modern seating, friendly baristas, and easy parking right outside."</p>
+        </div>
+        <div class="mt-5 pt-4 border-t border-stone-100 flex items-center justify-between text-xs text-stone-500">
+          <span class="font-semibold text-espresso">Noora A.</span>
+          <span>Dine-In Guest</span>
+        </div>
+      </div>
+
+      <div class="bg-white p-6 rounded-3xl border border-stone-200/80 shadow-soft flex flex-col justify-between">
+        <div>
+          <div class="flex items-center gap-1 text-caramel text-sm mb-3">★★★★★</div>
+          <p class="text-sm text-stone-700 leading-relaxed">"My go-to late-night coffee spot on Thursdays and Fridays. Spanish latte with oat milk is consistently balanced and never overly sweet."</p>
+        </div>
+        <div class="mt-5 pt-4 border-t border-stone-100 flex items-center justify-between text-xs text-stone-500">
+          <span class="font-semibold text-espresso">Khalid R.</span>
+          <span>Regular Guest</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== LOCATION, HOURS & CONTACT ==================== -->
+  <section id="visit" class="bg-white border-t border-stone-200/70 py-12 sm:py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-8">
+        <span class="text-xs font-bold uppercase tracking-wider text-caramel" data-i18n="visitEyebrow">Visit Us</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-espresso mt-1" data-i18n="visitTitle">Location, Opening Hours &amp; Contact</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Hours Card -->
+        <div class="lg:col-span-6 bg-alabaster p-6 sm:p-8 rounded-3xl border border-stone-200/80">
+          <div class="flex items-center justify-between mb-5">
+            <h3 class="text-lg font-bold text-espresso" data-i18n="hoursHeading">Opening Hours (Bahrain Time)</h3>
+            <span id="hours-status-pill" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-stone-200 text-stone-700">...</span>
+          </div>
+          <ul class="space-y-2.5 text-sm">
+            <li class="flex justify-between py-2 border-b border-stone-200/70">
+              <span class="text-stone-600 font-medium">Saturday – Wednesday</span>
+              <span class="font-semibold text-espresso">6:00 AM – 12:00 AM</span>
+            </li>
+            <li class="flex justify-between py-2 border-b border-stone-200/70">
+              <span class="text-stone-600 font-medium">Thursday</span>
+              <span class="font-semibold text-espresso">6:00 AM – 1:00 AM</span>
+            </li>
+            <li class="flex justify-between py-2">
+              <span class="text-stone-600 font-medium">Friday</span>
+              <span class="font-semibold text-espresso">10:00 AM – 1:00 AM</span>
+            </li>
+          </ul>
+
+          <div class="mt-6 pt-5 border-t border-stone-200/70 flex flex-wrap gap-2">
+            <span class="text-xs px-3 py-1.5 rounded-xl bg-white border border-stone-200 text-stone-700 font-medium">Free Parking Lot</span>
+            <span class="text-xs px-3 py-1.5 rounded-xl bg-white border border-stone-200 text-stone-700 font-medium">Street Parking</span>
+            <span class="text-xs px-3 py-1.5 rounded-xl bg-white border border-stone-200 text-stone-700 font-medium">Wheelchair Accessible</span>
+            <span class="text-xs px-3 py-1.5 rounded-xl bg-white border border-stone-200 text-stone-700 font-medium">BenefitPay &amp; Apple Pay</span>
+          </div>
+        </div>
+
+        <!-- Contact & Directions Card -->
+        <div class="lg:col-span-6 bg-alabaster p-6 sm:p-8 rounded-3xl border border-stone-200/80 flex flex-col justify-between gap-6">
+          <div>
+            <h3 class="text-lg font-bold text-espresso mb-2" data-i18n="contactHeading">Find Us in Riffa</h3>
+            <p class="text-sm text-stone-600 mb-4">3503, Riffa 935, Kingdom of Bahrain</p>
+            <p class="text-sm font-semibold text-espresso mb-1">Phone / WhatsApp / SMS</p>
+            <p class="text-lg font-bold text-caramel tracking-tight" dir="ltr">+973 6675 9533</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <a href="https://wa.me/97366759533" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-[#25D366] hover:bg-[#20bd5a] text-white font-semibold text-sm transition-colors">
+              <span data-i18n="whatsappBtn">WhatsApp</span>
+            </a>
+            <a href="sms:+97366759533" class="flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-espresso hover:bg-stone-800 text-white font-semibold text-sm transition-colors">
+              <span data-i18n="smsBtn">Text / SMS</span>
+            </a>
+            <a href="tel:+97366759533" class="flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-white hover:bg-stone-100 border border-stone-200 text-espresso font-semibold text-sm transition-colors">
+              <span data-i18n="callDirectBtn">Call Now</span>
+            </a>
+            <a href="https://maps.google.com/?q=JBR+CAFE+3503+Riffa+935+Bahrain" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-white hover:bg-stone-100 border border-stone-200 text-espresso font-semibold text-sm transition-colors">
+              <span data-i18n="directionsBtn">Directions</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-espresso text-stone-300 py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-start">
+      <div>
+        <div class="font-bold text-white text-base tracking-tight">JBR CAFE · Riffa, Bahrain</div>
+        <p class="text-xs text-stone-400 mt-1">3503, Riffa 935, Bahrain · +973 6675 9533</p>
+      </div>
+      <p class="text-xs text-stone-400 max-w-md sm:text-end" data-i18n="footerDisclaimer">
+        Note: Menu prices shown in BHD are demo estimates based on Bahrain specialty café market averages and can be updated anytime.
+      </p>
+    </div>
+  </footer>
+
+  <!-- ==================== MOBILE FLOATING CART BAR ==================== -->
+  <div id="mobile-cart-bar" class="fixed bottom-4 inset-x-4 z-30 md:hidden hidden">
+    <button id="mobile-open-cart-btn" type="button" class="w-full flex items-center justify-between px-5 py-3.5 rounded-2xl bg-espresso text-white shadow-float">
+      <div class="flex items-center gap-3">
+        <span id="mobile-cart-count" class="w-6 h-6 rounded-full bg-caramel text-white text-xs font-bold flex items-center justify-center">0</span>
+        <span class="font-semibold text-sm" data-i18n="viewOrderBtn">View Order</span>
+      </div>
+      <span id="mobile-cart-total" class="font-bold text-sm">BHD 0.000</span>
+    </button>
+  </div>
+
+  <!-- ==================== ITEM CUSTOMIZATION MODAL ==================== -->
+  <div id="customize-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-espresso/60 backdrop-blur-sm">
+    <div class="bg-white w-full max-w-lg max-h-[90vh] rounded-3xl shadow-2xl overflow-hidden flex flex-col fade-in">
+      <!-- Modal Header -->
+      <div class="relative h-44 img-fallback shrink-0">
+        <img id="modal-item-img" src="" alt="" class="w-full h-full object-cover" onerror="this.style.display='none'" />
+        <div class="absolute inset-0 bg-gradient-to-t from-espresso/80 via-espresso/20 to-transparent"></div>
+        <button id="close-modal-btn" type="button" class="absolute top-3 end-3 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-espresso flex items-center justify-center shadow-sm transition-colors" aria-label="Close">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+        <div class="absolute bottom-3 inset-x-5 text-white">
+          <h3 id="modal-item-name" class="text-xl font-bold leading-tight"></h3>
+          <p id="modal-item-desc" class="text-xs text-stone-200 mt-0.5 line-clamp-2"></p>
+        </div>
+      </div>
+
+      <!-- Modal Scrollable Options -->
+      <div id="modal-options-body" class="p-5 overflow-y-auto space-y-5 flex-1">
+        <!-- Size Selection (Drinks) -->
+        <div id="opt-size-group">
+          <label class="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-2" data-i18n="optSize">Size</label>
+          <div class="grid grid-cols-2 gap-2.5" id="opt-size-buttons"></div>
+        </div>
+
+        <!-- Temperature (Applicable Drinks) -->
+        <div id="opt-temp-group">
+          <label class="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-2" data-i18n="optTemp">Temperature</label>
+          <div class="grid grid-cols-2 gap-2.5" id="opt-temp-buttons"></div>
+        </div>
+
+        <!-- Milk Options (Milk Drinks) -->
+        <div id="opt-milk-group">
+          <label class="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-2" data-i18n="optMilk">Milk Option</label>
+          <div class="grid grid-cols-2 gap-2" id="opt-milk-buttons"></div>
+        </div>
+
+        <!-- Sweetness Level (Drinks) -->
+        <div id="opt-sweet-group">
+          <label class="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-2" data-i18n="optSweet">Sweetness</label>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="opt-sweet-buttons"></div>
+        </div>
+
+        <!-- Add-ons -->
+        <div id="opt-addons-group">
+          <label class="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-2" data-i18n="optAddons">Add-ons</label>
+          <div class="space-y-2" id="opt-addons-list"></div>
+        </div>
+
+        <!-- Special Notes -->
+        <div>
+          <label for="modal-item-notes" class="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-1.5" data-i18n="optNotes">Special Instructions</label>
+          <input id="modal-item-notes" type="text" placeholder="e.g., Extra hot, light ice, sauce on the side..." class="w-full px-3.5 py-2.5 rounded-xl bg-alabaster border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-caramel/25 focus:border-caramel" />
+        </div>
+      </div>
+
+      <!-- Modal Footer: Quantity + Add to Order -->
+      <div class="p-4 border-t border-stone-200 bg-alabaster flex items-center justify-between gap-3 shrink-0">
+        <div class="flex items-center gap-2 bg-white border border-stone-200 rounded-xl p-1">
+          <button id="modal-qty-minus" type="button" class="w-8 h-8 rounded-lg hover:bg-stone-100 font-bold text-espresso flex items-center justify-center">−</button>
+          <span id="modal-qty-val" class="w-7 text-center font-bold text-sm">1</span>
+          <button id="modal-qty-plus" type="button" class="w-8 h-8 rounded-lg hover:bg-stone-100 font-bold text-espresso flex items-center justify-center">+</button>
+        </div>
+
+        <button id="modal-add-btn" type="button" class="flex-1 py-3 px-4 rounded-xl bg-espresso hover:bg-stone-800 text-white font-semibold text-sm flex items-center justify-between transition-colors">
+          <span data-i18n="addToOrderBtn">Add to Order</span>
+          <span id="modal-total-price" class="font-bold">BHD 0.000</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SLIDE-OVER CART & CHECKOUT DRAWER ==================== -->
+  <div id="cart-drawer-backdrop" class="fixed inset-0 z-50 hidden bg-espresso/60 backdrop-blur-sm">
+    <div id="cart-drawer" class="fixed top-0 end-0 h-full w-full max-w-md bg-white shadow-2xl flex flex-col">
+      <!-- Drawer Header -->
+      <div class="px-5 py-4 border-b border-stone-200 flex items-center justify-between shrink-0">
+        <div>
+          <h3 class="text-lg font-bold text-espresso" data-i18n="yourOrderTitle">Your Order</h3>
+          <p class="text-xs text-stone-500">Ref: <span id="order-ref-id" class="font-mono font-semibold text-caramel">#JBR-0000</span></p>
+        </div>
+        <button id="close-cart-btn" type="button" class="w-9 h-9 rounded-full hover:bg-stone-100 text-espresso flex items-center justify-center transition-colors" aria-label="Close cart">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Drawer Body -->
+      <div class="flex-1 overflow-y-auto p-5 space-y-6">
+        <!-- Cart Items List -->
+        <div id="cart-items-container" class="space-y-3">
+          <!-- Rendered via JS -->
+        </div>
+
+        <!-- Checkout Details (hidden when cart empty) -->
+        <div id="checkout-form-section" class="space-y-5 hidden">
+          <!-- Service Mode Selector -->
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-2" data-i18n="serviceModeLabel">Service Mode</label>
+            <div class="grid grid-cols-3 gap-2" id="service-mode-buttons">
+              <button type="button" data-mode="car" class="service-mode-btn py-2.5 px-2 rounded-xl border text-xs font-semibold text-center transition-all">🚗 Car-Side</button>
+              <button type="button" data-mode="pickup" class="service-mode-btn py-2.5 px-2 rounded-xl border text-xs font-semibold text-center transition-all">🛍️ Takeout</button>
+              <button type="button" data-mode="dinein" class="service-mode-btn py-2.5 px-2 rounded-xl border text-xs font-semibold text-center transition-all">☕ Dine-In</button>
+            </div>
+          </div>
+
+          <!-- Conditional Service Fields -->
+          <div id="mode-car-fields" class="grid grid-cols-2 gap-2.5 p-3.5 rounded-2xl bg-alabaster border border-stone-200/80">
+            <div>
+              <label class="block text-[11px] font-semibold text-stone-600 mb-1" data-i18n="carModelLabel">Car Model &amp; Color</label>
+              <input id="input-car-model" type="text" placeholder="White Land Cruiser" class="w-full px-3 py-2 rounded-xl bg-white border border-stone-200 text-xs focus:outline-none focus:border-caramel" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-stone-600 mb-1" data-i18n="carPlateLabel">Plate Number</label>
+              <input id="input-car-plate" type="text" placeholder="e.g., 458921" class="w-full px-3 py-2 rounded-xl bg-white border border-stone-200 text-xs focus:outline-none focus:border-caramel" />
+            </div>
+          </div>
+
+          <div id="mode-pickup-fields" class="hidden p-3.5 rounded-2xl bg-alabaster border border-stone-200/80">
+            <label class="block text-[11px] font-semibold text-stone-600 mb-1.5" data-i18n="pickupTimeLabel">Pickup Time</label>
+            <select id="input-pickup-time" class="w-full px-3 py-2 rounded-xl bg-white border border-stone-200 text-xs font-medium focus:outline-none focus:border-caramel">
+              <option value="ASAP">ASAP (10–15 mins)</option>
+              <option value="In 15 mins">In 15 mins</option>
+              <option value="In 30 mins">In 30 mins</option>
+            </select>
+          </div>
+
+          <div id="mode-dinein-fields" class="hidden grid grid-cols-2 gap-2.5 p-3.5 rounded-2xl bg-alabaster border border-stone-200/80">
+            <div>
+              <label class="block text-[11px] font-semibold text-stone-600 mb-1" data-i18n="tableNumLabel">Table Number</label>
+              <input id="input-table-num" type="text" placeholder="e.g., Table 4" class="w-full px-3 py-2 rounded-xl bg-white border border-stone-200 text-xs focus:outline-none focus:border-caramel" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-stone-600 mb-1" data-i18n="partySizeLabel">Party Size</label>
+              <input id="input-party-size" type="number" min="1" max="20" value="2" class="w-full px-3 py-2 rounded-xl bg-white border border-stone-200 text-xs focus:outline-none focus:border-caramel" />
+            </div>
+          </div>
+
+          <!-- Customer Details -->
+          <div class="space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-[11px] font-semibold text-stone-600 mb-1" data-i18n="custNameLabel">Full Name</label>
+                <input id="input-cust-name" type="text" placeholder="Your Name" class="w-full px-3 py-2 rounded-xl bg-alabaster border border-stone-200 text-xs focus:outline-none focus:border-caramel" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-stone-600 mb-1" data-i18n="custPhoneLabel">Mobile Number</label>
+                <input id="input-cust-phone" type="tel" placeholder="+973 3XXX XXXX" class="w-full px-3 py-2 rounded-xl bg-alabaster border border-stone-200 text-xs focus:outline-none focus:border-caramel" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-semibold text-stone-600 mb-1" data-i18n="paymentLabel">Payment Method</label>
+              <select id="input-payment-method" class="w-full px-3 py-2 rounded-xl bg-alabaster border border-stone-200 text-xs font-medium focus:outline-none focus:border-caramel">
+                <option value="BenefitPay">BenefitPay</option>
+                <option value="Card / Apple Pay">Card / Apple Pay</option>
+                <option value="Cash">Cash</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-semibold text-stone-600 mb-1" data-i18n="orderNotesLabel">Order Notes (Optional)</label>
+              <input id="input-order-notes" type="text" placeholder="Any extra napkins, cup carrier, etc." class="w-full px-3 py-2 rounded-xl bg-alabaster border border-stone-200 text-xs focus:outline-none focus:border-caramel" />
+            </div>
+          </div>
+
+          <!-- Price Summary -->
+          <div class="p-4 rounded-2xl bg-alabaster border border-stone-200/80 space-y-2 text-xs">
+            <div class="flex justify-between text-stone-600">
+              <span data-i18n="subtotalLabel">Subtotal</span>
+              <span id="summary-subtotal" class="font-semibold text-espresso">BHD 0.000</span>
+            </div>
+            <div class="flex justify-between text-stone-500">
+              <span data-i18n="vatLabel">VAT (10% Included)</span>
+              <span id="summary-vat">BHD 0.000</span>
+            </div>
+            <div class="pt-2 border-t border-stone-200 flex justify-between text-sm font-extrabold text-espresso">
+              <span data-i18n="grandTotalLabel">Grand Total</span>
+              <span id="summary-total" class="text-caramel">BHD 0.000</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Drawer Checkout Actions Footer -->
+      <div id="cart-footer-actions" class="p-4 border-t border-stone-200 bg-white space-y-2 shrink-0 hidden">
+        <button id="checkout-whatsapp-btn" type="button" class="w-full py-3 px-4 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold text-sm flex items-center justify-center gap-2 transition-colors">
+          <span data-i18n="sendWhatsappBtn">Send Order via WhatsApp</span>
+        </button>
+        <div class="grid grid-cols-2 gap-2">
+          <button id="checkout-sms-btn" type="button" class="py-2.5 px-3 rounded-xl bg-espresso hover:bg-stone-800 text-white font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors">
+            <span data-i18n="sendSmsBtn">Send via SMS</span>
+          </button>
+          <a href="tel:+97366759533" class="py-2.5 px-3 rounded-xl bg-alabaster hover:bg-stone-200/70 border border-stone-200 text-espresso font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors">
+            <span data-i18n="callOrderBtn">Call to Order</span>
+          </a>
+        </div>
+        <button id="copy-summary-btn" type="button" class="w-full py-2 px-3 rounded-xl text-stone-600 hover:text-espresso hover:bg-stone-100 font-semibold text-xs transition-colors" data-i18n="copySummaryBtn">
+          Copy Order Summary
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="fixed bottom-20 md:bottom-6 start-1/2 -translate-x-1/2 z-[60] hidden px-4 py-2.5 rounded-full bg-espresso text-white text-xs font-semibold shadow-float">
+    <span id="toast-msg"></span>
+  </div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ---------- 1. MENU DATA (Bahrain Market Demo Prices in BHD) ---------- */
+      const CATEGORIES = [
+        { id: 'all', en: 'All', ar: 'الكل' },
+        { id: 'hot-coffee', en: 'Hot Coffee', ar: 'قهوة ساخنة' },
+        { id: 'iced-coffee', en: 'Iced Coffee', ar: 'قهوة باردة' },
+        { id: 'tea-choc', en: 'Tea & Hot Choc', ar: 'شاي وشوكولاتة' },
+        { id: 'desserts', en: 'French Toast & Desserts', ar: 'فرنش توست وحلويات' },
+        { id: 'cookies', en: 'Cookies & Bites', ar: 'كوكيز ومخبوزات' }
+      ];
+
+      const MENU_ITEMS = [
+        {
+          id: 'creamy-latte',
+          name: 'Creamy Signature Latte',
+          nameAr: 'لاتيه جيه بي آر الكريمي',
+          category: 'hot-coffee',
+          price: 2.000,
+          badge: 'Bestseller',
+          desc: 'Velvety microfoam over double-shot specialty espresso with a smooth, creamy finish.',
+          img: 'https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=700&q=80',
+          isDrink: true, hasTemp: true, hasMilk: true, defaultTemp: 'Hot'
+        },
+        {
+          id: 'spanish-latte',
+          name: 'Spanish Latte (Hot / Iced)',
+          nameAr: 'سبانش لاتيه (ساخن / بارد)',
+          category: 'hot-coffee',
+          price: 2.300,
+          badge: 'Bestseller',
+          desc: 'Rich espresso layered with silky textured milk and lightly sweetened condensed milk.',
+          img: 'https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?auto=format&fit=crop&w=700&q=80',
+          isDrink: true, hasTemp: true, hasMilk: true, defaultTemp: 'Iced'
+        },
+        {
+          id: 'flat-white',
+          name: 'Flat White',
+          nameAr: 'فلات وايت',
+          category: 'hot-coffee',
+          price: 1.900,
+          badge: '',
+          desc: 'Balanced double ristretto topped with glossy steamed milk.',
+          img: 'https://images.unsplash.com/photo-1577968897966-3d4325b36b61?auto=format&fit=crop&w=700&q=80',
+          isDrink: true, hasTemp: false, hasMilk: true, defaultTemp: 'Hot'
+        },
+        {
+          id: 'cappuccino',
+          name: 'Cappuccino',
+          nameAr: 'كابتشينو',
+          category: 'hot-coffee',
+          price: 1.900,
+          badge: '',
+          desc: 'Classic Italian balance of bold espresso, steamed milk, and thick foam.',
+          img: 'https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&w=700&q=80',
+          isDrink: true, hasTemp: false, hasMilk: true, defaultTemp: 'Hot'
+        },
+        {
+          id: 'espresso-americano',
+          name: 'Double Espresso / Americano',
+          nameAr: 'دبل إسبريسو / أمريكانو',
+          category: 'hot-coffee',
+          price: 1.500,
+          badge: '',
+          desc: 'Freshly pulled single-origin double shot, served straight or lengthened with hot/cold water.',
+          img: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=700&q=80',
+          isDrink: true, hasTemp: true, hasMilk: false, defaultTemp: 'Hot'
+        },
+        {
+          id: 'iced-caramel-macchiato',
+          name: 'Iced Caramel Macchiato',
+          nameAr: 'آيس كراميل ماكياتو',
+          category: 'iced-coffee',
+          price: 2.400,
+          badge: '',
+          desc: 'Chilled milk, vanilla notes, bold espresso shots, and house caramel drizzle over ice.',
+          img: 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=700&q=80',
+          isDrink: true, hasTemp: true, hasMilk: true, defaultTemp: 'Iced'
+        },
+        {
+          id: 'iced-v60',
+          name: 'Iced V60 Pour Over',
+          nameAr: 'آيس V60 قهوة مقطرة',
+          category: 'iced-coffee',
+          price: 2.500,
+          badge: '',
+          desc: 'Hand-brewed single-origin specialty beans flash-chilled for crisp floral and fruity notes.',
+          img: 'https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=700&q=80',
+          isDrink: true, hasTemp: true, hasMilk: false, defaultTemp: 'Iced'
+        },
+        {
+          id: 'iced-matcha',
+          name: 'Iced Ceremonial Matcha Latte',
+          nameAr: 'آيس ماتشا لاتيه',
+          category: 'iced-coffee',
+          price: 2.500,
+          badge: '',
+          desc: 'Stone-ground Japanese ceremonial grade matcha whisked smoothly over chilled milk.',
+          img: 'https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=700&q=80',
+          isDrink: true, hasTemp: true, hasMilk: true, defaultTemp: 'Iced'
+        },
+        {
+          id: 'belgian-hot-choc',
+          name: 'Signature Belgian Hot Chocolate',
+          nameAr: 'هوت شوكليت بلجيكي فاخر',
+          category: 'tea-choc',
+          price: 2.200,
+          badge: 'Review Favorite',
+          desc: 'Decadent melted Belgian dark and milk chocolate steamed to a velvety richness.',
+          img: 'https://images.unsplash.com/photo-1542990253-0d0f5be5f0ed?auto=format&fit=crop&w=700&q=80',
+          isDrink: true, hasTemp: false, hasMilk: true, defaultTemp: 'Hot'
+        },
+        {
+          id: 'bahraini-karak',
+          name: 'Spiced Bahraini Karak / Premium Tea',
+          nameAr: 'كرك بحريني / شاي فاخر',
+          category: 'tea-choc',
+          price: 1.200,
+          badge: '',
+          desc: 'Slow-simmered black tea infused with aromatic cardamom and saffron, or loose-leaf tea.',
+          img: 'https://images.unsplash.com/photo-1571934811356-5cc061b6821f?auto=format&fit=crop&w=700&q=80',
+          isDrink: true, hasTemp: false, hasMilk: true, defaultTemp: 'Hot'
+        },
+        {
+          id: 'caramel-french-toast',
+          name: 'Incredible Caramelized French Toast',
+          nameAr: 'فرنش توست بالكراميل',
+          category: 'desserts',
+          price: 3.400,
+          badge: 'Review Favorite',
+          desc: 'Thick brioche soaked in vanilla custard, golden-caramelized and served with warm sauce.',
+          img: 'https://images.unsplash.com/photo-1484723091739-30a097e8f929?auto=format&fit=crop&w=700&q=80',
+          isDrink: false, hasTemp: false, hasMilk: false
+        },
+        {
+          id: 'pistachio-french-toast',
+          name: 'Pistachio & Berry French Toast',
+          nameAr: 'فرنش توست بالفستق والتوت',
+          category: 'desserts',
+          price: 3.800,
+          badge: '',
+          desc: 'Brioche French toast drizzled with roasted pistachio cream and topped with fresh berries.',
+          img: 'https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=700&q=80',
+          isDrink: false, hasTemp: false, hasMilk: false
+        },
+        {
+          id: 'san-sebastian',
+          name: 'San Sebastian Cheesecake',
+          nameAr: 'تشيز كيك سان سيباستيان',
+          category: 'desserts',
+          price: 2.900,
+          badge: '',
+          desc: 'Creamy burnt Basque cheesecake served with a side of warm Belgian chocolate sauce.',
+          img: 'https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=700&q=80',
+          isDrink: false, hasTemp: false, hasMilk: false
+        },
+        {
+          id: 'choc-chunk-cookie',
+          name: 'Smooth Chocolate Chunk Cookie',
+          nameAr: 'كوكيز بقطع الشوكولاتة',
+          category: 'cookies',
+          price: 1.400,
+          badge: 'Review Favorite',
+          desc: 'Soft-baked golden cookie loaded with melting dark and milk chocolate chunks.',
+          img: 'https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=700&q=80',
+          isDrink: false, hasTemp: false, hasMilk: false
+        },
+        {
+          id: 'lotus-cookie',
+          name: 'Lotus Biscoff Gooey Cookie',
+          nameAr: 'كوكيز لوتس بيسكوف',
+          category: 'cookies',
+          price: 1.600,
+          badge: '',
+          desc: 'Warm caramelized biscuit cookie stuffed with creamy Lotus Biscoff spread.',
+          img: 'https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=700&q=80',
+          isDrink: false, hasTemp: false, hasMilk: false
+        },
+        {
+          id: 'croissant',
+          name: 'Butter Croissant / Cheese Zaatar Croissant',
+          nameAr: 'كرواسون زبدة / جبن وزعتر',
+          category: 'cookies',
+          price: 1.600,
+          badge: '',
+          desc: 'Flaky, golden French-butter croissant baked fresh daily—classic or cheese & zaatar.',
+          img: 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=700&q=80',
+          isDrink: false, hasTemp: false, hasMilk: false
+        }
+      ];
+
+      /* ---------- 2. CUSTOMIZATION OPTIONS ---------- */
+      const SIZES = [
+        { label: 'Regular', add: 0.000 },
+        { label: 'Large', add: 0.400 }
+      ];
+      const TEMPS = ['Hot', 'Iced'];
+      const MILKS = [
+        { label: 'Full Cream', add: 0.000 },
+        { label: 'Low Fat', add: 0.000 },
+        { label: 'Oat Milk', add: 0.300 },
+        { label: 'Almond Milk', add: 0.300 }
+      ];
+      const SWEETNESS = ['Regular', 'Less Sugar', 'No Sugar', 'Extra Sweet'];
+      const ADDONS = [
+        { id: 'shot', label: 'Extra Espresso Shot', add: 0.500, forDrinks: true },
+        { id: 'syrup', label: 'Vanilla / Caramel Syrup', add: 0.250, forDrinks: true },
+        { id: 'whip', label: 'Whipped Cream', add: 0.250, forDrinks: true },
+        { id: 'icecream', label: 'Vanilla Ice Cream Scoop', add: 0.600, forDrinks: false }
+      ];
+
+      /* ---------- 3. TRANSLATIONS (EN / AR) ---------- */
+      const I18N = {
+        en: {
+          locationShort: 'Riffa 935, Bahrain',
+          navMenu: 'Menu',
+          navGallery: 'Gallery',
+          navReviews: 'Reviews',
+          navVisit: 'Visit & Hours',
+          callBtn: 'Call',
+          cartBtn: 'Order',
+          heroTitle: 'Specialty Coffee, Crafted Desserts & Car-Side Service in Riffa.',
+          heroSubtitle: 'Experience creamy signature lattes, rich Belgian hot chocolate, caramelized French toast, and warm cookies—enjoyed in our cozy café or delivered straight to your car.',
+          whatsappBtn: 'WhatsApp',
+          smsBtn: 'Text / SMS',
+          callDirectBtn: 'Call Now',
+          directionsBtn: 'Directions',
+          carSideTag: 'Order From Your Car',
+          carSideTitle: 'Fast Curbside Delivery in Riffa',
+          exploreMenuBtn: 'Order Now',
+          featCar: 'Car-Side Ordering',
+          featDine: 'Dine-In & Takeout',
+          featPark: 'Free Lot & Street Parking',
+          featWheel: 'Wheelchair Accessible',
+          featPay: 'Apple Pay & BenefitPay',
+          menuEyebrow: 'Crafted Daily',
+          demoPricesTag: 'Demo Prices · Bahrain Market (BHD)',
+          menuTitle: 'Our Specialty Menu',
+          noItemsTitle: 'No items match your search',
+          noItemsSub: 'Try another keyword or switch categories.',
+          galleryEyebrow: 'Inside JBR CAFE',
+          galleryTitle: 'Atmosphere, Brews & Sweet Moments',
+          reviewsEyebrow: 'Guest Love',
+          reviewsTitle: 'Rated 4.6 ★ on Google',
+          visitEyebrow: 'Visit Us',
+          visitTitle: 'Location, Opening Hours & Contact',
+          hoursHeading: 'Opening Hours (Bahrain Time)',
+          contactHeading: 'Find Us in Riffa',
+          footerDisclaimer: 'Note: Menu prices shown in BHD are demo estimates based on Bahrain specialty café market averages and can be updated anytime.',
+          viewOrderBtn: 'View Order',
+          optSize: 'Size',
+          optTemp: 'Temperature',
+          optMilk: 'Milk Option',
+          optSweet: 'Sweetness',
+          optAddons: 'Add-ons',
+          optNotes: 'Special Instructions',
+          addToOrderBtn: 'Add to Order',
+          yourOrderTitle: 'Your Order',
+          serviceModeLabel: 'Service Mode',
+          carModelLabel: 'Car Model & Color',
+          carPlateLabel: 'Plate Number',
+          pickupTimeLabel: 'Pickup Time',
+          tableNumLabel: 'Table Number',
+          partySizeLabel: 'Party Size',
+          custNameLabel: 'Full Name',
+          custPhoneLabel: 'Mobile Number',
+          paymentLabel: 'Payment Method',
+          orderNotesLabel: 'Order Notes (Optional)',
+          subtotalLabel: 'Subtotal',
+          vatLabel: 'VAT (10% Included)',
+          grandTotalLabel: 'Grand Total',
+          sendWhatsappBtn: 'Send Order via WhatsApp',
+          sendSmsBtn: 'Send via SMS',
+          callOrderBtn: 'Call to Order',
+          copySummaryBtn: 'Copy Order Summary',
+          customizeAdd: 'Customize / Add'
+        },
+        ar: {
+          locationShort: 'الرفاع 935، البحرين',
+          navMenu: 'القائمة',
+          navGallery: 'المعرض',
+          navReviews: 'التقييمات',
+          navVisit: 'الموقع والأوقات',
+          callBtn: 'اتصال',
+          cartBtn: 'الطلب',
+          heroTitle: 'قهوة مختصة، حلويات فاخرة وخدمة السيارات في الرفاع.',
+          heroSubtitle: 'استمتع بألذ لاتيه كريمي، هوت شوكليت بلجيكي غني، فرنش توست بالكراميل وكوكيز دافئة — داخل المقهى أو مباشرة إلى سيارتك.',
+          whatsappBtn: 'واتساب',
+          smsBtn: 'رسالة نصية',
+          callDirectBtn: 'اتصل الآن',
+          directionsBtn: 'الاتجاهات',
+          carSideTag: 'اطلب من سيارتك',
+          carSideTitle: 'توصيل سريع للسيارات في الرفاع',
+          exploreMenuBtn: 'اطلب الآن',
+          featCar: 'خدمة السيارات',
+          featDine: 'جلسات داخلية وسفري',
+          featPark: 'مواقف مجانية متوفرة',
+          featWheel: 'مناسب للكراسي المتحركة',
+          featPay: 'بنفت باي وآبل باي',
+          menuEyebrow: 'يُحضّر يومياً',
+          demoPricesTag: 'أسعار تجريبية · سوق البحرين (د.ب)',
+          menuTitle: 'قائمة القهوة والحلويات',
+          noItemsTitle: 'لا توجد أصناف مطابقة للبحث',
+          noItemsSub: 'جرب كلمة أخرى أو اختر تصنيفاً مختلفاً.',
+          galleryEyebrow: 'داخل جيه بي آر كافيه',
+          galleryTitle: 'الأجواء، القهوة والحلويات',
+          reviewsEyebrow: 'آراء الضيوف',
+          reviewsTitle: 'تقييم 4.6 ★ على جوجل',
+          visitEyebrow: 'تفضل بزيارتنا',
+          visitTitle: 'الموقع، أوقات العمل والتواصل',
+          hoursHeading: 'أوقات العمل (بتوقيت البحرين)',
+          contactHeading: 'موقعنا في الرفاع',
+          footerDisclaimer: 'ملاحظة: الأسعار المعروضة بالدينار البحريني هي أسعار تجريبية تقريبية حسب سوق البحرين ويمكن تعديلها في أي وقت.',
+          viewOrderBtn: 'عرض الطلب',
+          optSize: 'الحجم',
+          optTemp: 'الحرارة',
+          optMilk: 'نوع الحليب',
+          optSweet: 'مستوى السكر',
+          optAddons: 'إضافات',
+          optNotes: 'ملاحظات خاصة',
+          addToOrderBtn: 'إضافة إلى الطلب',
+          yourOrderTitle: 'طلبك',
+          serviceModeLabel: 'طريقة الاستلام',
+          carModelLabel: 'نوع ولون السيارة',
+          carPlateLabel: 'رقم اللوحة',
+          pickupTimeLabel: 'وقت الاستلام',
+          tableNumLabel: 'رقم الطاولة',
+          partySizeLabel: 'عدد الأشخاص',
+          custNameLabel: 'الاسم الكامل',
+          custPhoneLabel: 'رقم الجوال',
+          paymentLabel: 'طريقة الدفع',
+          orderNotesLabel: 'ملاحظات الطلب (اختياري)',
+          subtotalLabel: 'المجموع الفرعي',
+          vatLabel: 'ضريبة القيمة المضافة (10% مشمولة)',
+          grandTotalLabel: 'الإجمالي الكلي',
+          sendWhatsappBtn: 'إرسال الطلب عبر واتساب',
+          sendSmsBtn: 'إرسال رسالة نصية',
+          callOrderBtn: 'اتصال للطلب',
+          copySummaryBtn: 'نسخ ملخص الطلب',
+          customizeAdd: 'تخصيص / إضافة'
+        }
+      };
+
+      /* ---------- 4. APPLICATION STATE ---------- */
+      let state = {
+        lang: 'en',
+        activeCategory: 'all',
+        searchQuery: '',
+        cart: [],
+        serviceMode: 'car',
+        orderRef: '#JBR-' + Math.floor(1000 + Math.random() * 9000),
+        modalItem: null,
+        modalConfig: {
+          size: SIZES[0],
+          temp: 'Hot',
+          milk: MILKS[0],
+          sweetness: SWEETNESS[0],
+          addons: [],
+          notes: '',
+          qty: 1
+        }
+      };
+
+      /* ---------- 5. HELPERS ---------- */
+      const formatBHD = (num) => 'BHD ' + Number(num || 0).toFixed(3);
+
+      function showToast(msg) {
+        const toast = document.getElementById('toast');
+        document.getElementById('toast-msg').textContent = msg;
+        toast.classList.remove('hidden');
+        clearTimeout(toast._timer);
+        toast._timer = setTimeout(() => toast.classList.add('hidden'), 2600);
+      }
+
+      /* ---------- 6. LIVE BAHRAIN OPEN/CLOSED STATUS (Asia/Bahrain UTC+3) ---------- */
+      function updateBahrainStatus() {
+        try {
+          const now = new Date();
+          const bhFormatter = new Intl.DateTimeFormat('en-US', {
+            timeZone: 'Asia/Bahrain',
+            weekday: 'short',
+            hour: 'numeric',
+            minute: 'numeric',
+            hour12: false
+          });
+          const parts = bhFormatter.formatToParts(now);
+          const dayStr = parts.find(p => p.type === 'weekday').value; // Sun, Mon, ...
+          let hour = parseInt(parts.find(p => p.type === 'hour').value, 10);
+          if (hour === 24) hour = 0;
+
+          // Opening logic:
+          // Sun-Wed & Sat: 06:00 - 24:00
+          // Thu: 06:00 - 01:00 (Fri 00:00-01:00)
+          // Fri: 10:00 - 01:00 (Sat 00:00-01:00)
+          let isOpen = false;
+          if (dayStr === 'Fri') {
+            isOpen = (hour >= 10) || (hour < 1);
+          } else if (dayStr === 'Sat') {
+            isOpen = (hour >= 6) || (hour < 1);
+          } else {
+            // Sun, Mon, Tue, Wed, Thu
+            isOpen = hour >= 6;
+          }
+
+          const badge = document.getElementById('live-status-badge');
+          const hoursPill = document.getElementById('hours-status-pill');
+          const openText = state.lang === 'ar' ? 'مفتوح الآن' : 'Open Now';
+          const closedText = state.lang === 'ar' ? 'مغلق الآن' : 'Closed';
+
+          if (isOpen) {
+            badge.className = 'inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/80';
+            badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span><span>${openText}</span>`;
+            hoursPill.className = 'text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200';
+            hoursPill.textContent = openText;
+          } else {
+            badge.className = 'inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200/80';
+            badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span><span>${closedText}</span>`;
+            hoursPill.className = 'text-xs font-semibold px-2.5 py-1 rounded-full bg-rose-50 text-rose-700 border border-rose-200';
+            hoursPill.textContent = closedText;
+          }
+        } catch (err) {
+          console.error('Status calculation error:', err);
+        }
+      }
+
+      /* ---------- 7. LANGUAGE TOGGLE (EN / AR + LTR / RTL) ---------- */
+      function applyLanguage() {
+        const dict = I18N[state.lang];
+        document.documentElement.lang = state.lang;
+        document.documentElement.dir = state.lang === 'ar' ? 'rtl' : 'ltr';
+        document.getElementById('lang-toggle').textContent = state.lang === 'en' ? 'عربي' : 'EN';
+
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const key = el.getAttribute('data-i18n');
+          if (dict[key]) el.textContent = dict[key];
+        });
+
+        renderCategoryPills();
+        renderMenuGrid();
+        updateBahrainStatus();
+      }
+
+      /* ---------- 8. RENDER CATEGORY PILLS & MENU GRID ---------- */
+      function renderCategoryPills() {
+        const container = document.getElementById('category-pills');
+        container.innerHTML = CATEGORIES.map(cat => {
+          const active = state.activeCategory === cat.id;
+          const label = state.lang === 'ar' ? cat.ar : cat.en;
+          return `
+            <button type="button" data-cat="${cat.id}"
+              class="shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all ${
+                active
+                  ? 'bg-espresso text-white shadow-sm'
+                  : 'bg-white text-stone-600 border border-stone-200 hover:border-stone-300 hover:text-espresso'
+              }">
+              ${label}
+            </button>
+          `;
+        }).join('');
+
+        container.querySelectorAll('button').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.activeCategory = btn.getAttribute('data-cat');
+            renderCategoryPills();
+            renderMenuGrid();
+          });
+        });
+      }
+
+      function renderMenuGrid() {
+        const grid = document.getElementById('menu-grid');
+        const empty = document.getElementById('menu-empty');
+        const q = state.searchQuery.trim().toLowerCase();
+
+        const filtered = MENU_ITEMS.filter(item => {
+          const matchCat = state.activeCategory === 'all' || item.category === state.activeCategory;
+          const matchSearch = !q ||
+            item.name.toLowerCase().includes(q) ||
+            item.nameAr.includes(q) ||
+            item.desc.toLowerCase().includes(q);
+          return matchCat && matchSearch;
+        });
+
+        if (!filtered.length) {
+          grid.innerHTML = '';
+          empty.classList.remove('hidden');
+          return;
+        }
+
+        empty.classList.add('hidden');
+        const btnLabel = I18N[state.lang].customizeAdd;
+
+        grid.innerHTML = filtered.map(item => {
+          const displayName = state.lang === 'ar' ? item.nameAr : item.name;
+          return `
+            <article class="bg-white rounded-3xl border border-stone-200/80 shadow-soft hover:shadow-card transition-all overflow-hidden flex flex-col">
+              <div class="relative aspect-[16/10] img-fallback overflow-hidden">
+                <img src="${item.img}" alt="${item.name}" loading="lazy" class="w-full h-full object-cover" onerror="this.style.display='none'" />
+                ${item.badge ? `<span class="absolute top-3 start-3 px-2.5 py-1 rounded-full bg-white/95 backdrop-blur text-[11px] font-bold text-caramel shadow-sm">${item.badge}</span>` : ''}
+              </div>
+              <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+                <div>
+                  <div class="flex items-start justify-between gap-2">
+                    <h3 class="font-bold text-base text-espresso leading-snug">${displayName}</h3>
+                    <span class="shrink-0 font-extrabold text-sm text-caramel">${formatBHD(item.price)}</span>
+                  </div>
+                  <p class="text-xs text-stone-500 mt-1.5 leading-relaxed">${item.desc}</p>
+                </div>
+                <button type="button" data-open-item="${item.id}"
+                  class="w-full py-2.5 px-4 rounded-xl bg-alabaster hover:bg-espresso hover:text-white border border-stone-200 hover:border-espresso text-espresso font-semibold text-xs transition-all">
+                  + ${btnLabel}
+                </button>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        grid.querySelectorAll('[data-open-item]').forEach(btn => {
+          btn.addEventListener('click', () => openCustomizeModal(btn.getAttribute('data-open-item')));
+        });
+      }
+
+      /* ---------- 9. CUSTOMIZATION MODAL LOGIC ---------- */
+      function openCustomizeModal(itemId) {
+        const item = MENU_ITEMS.find(i => i.id === itemId);
+        if (!item) return;
+
+        state.modalItem = item;
+        state.modalConfig = {
+          size: SIZES[0],
+          temp: item.defaultTemp || 'Hot',
+          milk: MILKS[0],
+          sweetness: SWEETNESS[0],
+          addons: [],
+          notes: '',
+          qty: 1
+        };
+
+        const imgEl = document.getElementById('modal-item-img');
+        imgEl.style.display = 'block';
+        imgEl.src = item.img;
+        imgEl.alt = item.name;
+        document.getElementById('modal-item-name').textContent = state.lang === 'ar' ? item.nameAr : item.name;
+        document.getElementById('modal-item-desc').textContent = item.desc;
+        document.getElementById('modal-item-notes').value = '';
+        document.getElementById('modal-qty-val').textContent = '1';
+
+        // Toggle visibility of drink-specific option groups
+        document.getElementById('opt-size-group').classList.toggle('hidden', !item.isDrink);
+        document.getElementById('opt-temp-group').classList.toggle('hidden', !item.hasTemp);
+        document.getElementById('opt-milk-group').classList.toggle('hidden', !item.hasMilk);
+        document.getElementById('opt-sweet-group').classList.toggle('hidden', !item.isDrink);
+
+        renderModalOptions();
+        updateModalPrice();
+
+        const modal = document.getElementById('customize-modal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeCustomizeModal() {
+        const modal = document.getElementById('customize-modal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.body.style.overflow = '';
+      }
+
+      function renderModalOptions() {
+        const item = state.modalItem;
+        const cfg = state.modalConfig;
+
+        // Sizes
+        const sizeBox = document.getElementById('opt-size-buttons');
+        sizeBox.innerHTML = SIZES.map((s, idx) => {
+          const active = cfg.size.label === s.label;
+          return `
+            <button type="button" data-size="${idx}" class="py-2.5 px-3 rounded-xl border text-xs font-semibold flex items-center justify-between transition-all ${
+              active ? 'border-espresso bg-espresso text-white' : 'border-stone-200 bg-alabaster text-espresso hover:border-stone-300'
+            }">
+              <span>${s.label}</span>
+              <span class="${active ? 'text-amber-200' : 'text-stone-500'}">${s.add > 0 ? '+' + s.add.toFixed(3) : 'Included'}</span>
+            </button>
+          `;
+        }).join('');
+        sizeBox.querySelectorAll('button').forEach(btn => {
+          btn.addEventListener('click', () => {
+            cfg.size = SIZES[parseInt(btn.getAttribute('data-size'), 10)];
+            renderModalOptions();
+            updateModalPrice();
+          });
+        });
+
+        // Temps
+        const tempBox = document.getElementById('opt-temp-buttons');
+        tempBox.innerHTML = TEMPS.map(t => {
+          const active = cfg.temp === t;
+          return `
+            <button type="button" data-temp="${t}" class="py-2.5 px-3 rounded-xl border text-xs font-semibold transition-all ${
+              active ? 'border-espresso bg-espresso text-white' : 'border-stone-200 bg-alabaster text-espresso hover:border-stone-300'
+            }">${t === 'Hot' ? '🔥 Hot' : '🧊 Iced'}</button>
+          `;
+        }).join('');
+        tempBox.querySelectorAll('button').forEach(btn => {
+          btn.addEventListener('click', () => {
+            cfg.temp = btn.getAttribute('data-temp');
+            renderModalOptions();
+          });
+        });
+
+        // Milks
+        const milkBox = document.getElementById('opt-milk-buttons');
+        milkBox.innerHTML = MILKS.map((m, idx) => {
+          const active = cfg.milk.label === m.label;
+          return `
+            <button type="button" data-milk="${idx}" class="py-2 px-3 rounded-xl border text-xs font-semibold flex items-center justify-between transition-all ${
+              active ? 'border-espresso bg-espresso text-white' : 'border-stone-200 bg-alabaster text-espresso hover:border-stone-300'
+            }">
+              <span>${m.label}</span>
+              ${m.add > 0 ? `<span class="${active ? 'text-amber-200' : 'text-stone-500'}">+${m.add.toFixed(3)}</span>` : ''}
+            </button>
+          `;
+        }).join('');
+        milkBox.querySelectorAll('button').forEach(btn => {
+          btn.addEventListener('click', () => {
+            cfg.milk = MILKS[parseInt(btn.getAttribute('data-milk'), 10)];
+            renderModalOptions();
+            updateModalPrice();
+          });
+        });
+
+        // Sweetness
+        const sweetBox = document.getElementById('opt-sweet-buttons');
+        sweetBox.innerHTML = SWEETNESS.map(sw => {
+          const active = cfg.sweetness === sw;
+          return `
+            <button type="button" data-sweet="${sw}" class="py-2 px-2 rounded-xl border text-[11px] font-semibold transition-all ${
+              active ? 'border-espresso bg-espresso text-white' : 'border-stone-200 bg-alabaster text-espresso hover:border-stone-300'
+            }">${sw}</button>
+          `;
+        }).join('');
+        sweetBox.querySelectorAll('button').forEach(btn => {
+          btn.addEventListener('click', () => {
+            cfg.sweetness = btn.getAttribute('data-sweet');
+            renderModalOptions();
+          });
+        });
+
+        // Add-ons
+        const addonBox = document.getElementById('opt-addons-list');
+        const relevantAddons = ADDONS.filter(a => item.isDrink ? true : !a.forDrinks);
+        addonBox.innerHTML = relevantAddons.map(a => {
+          const checked = cfg.addons.some(x => x.id === a.id);
+          return `
+            <label class="flex items-center justify-between p-2.5 rounded-xl border cursor-pointer transition-all ${
+              checked ? 'border-caramel bg-amber-50/50' : 'border-stone-200 bg-alabaster hover:border-stone-300'
+            }">
+              <span class="flex items-center gap-2.5 text-xs font-medium text-espresso">
+                <input type="checkbox" data-addon="${a.id}" ${checked ? 'checked' : ''} class="w-4 h-4 rounded accent-caramel" />
+                <span>${a.label}</span>
+              </span>
+              <span class="text-xs font-semibold text-stone-600">+BHD ${a.add.toFixed(3)}</span>
+            </label>
+          `;
+        }).join('');
+
+        addonBox.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+          cb.addEventListener('change', () => {
+            const id = cb.getAttribute('data-addon');
+            const obj = ADDONS.find(x => x.id === id);
+            if (cb.checked) {
+              cfg.addons.push(obj);
+            } else {
+              cfg.addons = cfg.addons.filter(x => x.id !== id);
+            }
+            renderModalOptions();
+            updateModalPrice();
+          });
+        });
+      }
+
+      function calcModalUnitPrice() {
+        const item = state.modalItem;
+        const cfg = state.modalConfig;
+        let total = item.price;
+        if (item.isDrink) total += cfg.size.add;
+        if (item.hasMilk) total += cfg.milk.add;
+        cfg.addons.forEach(a => total += a.add);
+        return total;
+      }
+
+      function updateModalPrice() {
+        const total = calcModalUnitPrice() * state.modalConfig.qty;
+        document.getElementById('modal-total-price').textContent = formatBHD(total);
+      }
+
+      function addConfiguredItemToCart() {
+        const item = state.modalItem;
+        const cfg = state.modalConfig;
+        const notes = document.getElementById('modal-item-notes').value.trim();
+        const details = [];
+        if (item.isDrink) details.push(cfg.size.label);
+        if (item.hasTemp) details.push(cfg.temp);
+        if (item.hasMilk) details.push(cfg.milk.label);
+        if (item.isDrink) details.push(cfg.sweetness);
+        cfg.addons.forEach(a => details.push(a.label));
+
+        state.cart.push({
+          uid: Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+          name: item.name,
+          unitPrice: calcModalUnitPrice(),
+          qty: cfg.qty,
+          optionsText: details.join(' · '),
+          notes: notes
+        });
+
+        closeCustomizeModal();
+        renderCart();
+        showToast(`Added ${item.name} to your order`);
+      }
+
+      /* ---------- 10. CART DRAWER & CHECKOUT LOGIC ---------- */
+      function openCartDrawer() {
+        document.getElementById('order-ref-id').textContent = state.orderRef;
+        document.getElementById('cart-drawer-backdrop').classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        renderCart();
+      }
+
+      function closeCartDrawer() {
+        document.getElementById('cart-drawer-backdrop').classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+
+      function setServiceMode(mode) {
+        state.serviceMode = mode;
+        document.querySelectorAll('.service-mode-btn').forEach(btn => {
+          const active = btn.getAttribute('data-mode') === mode;
+          btn.className = `service-mode-btn py-2.5 px-2 rounded-xl border text-xs font-semibold text-center transition-all ${
+            active ? 'border-espresso bg-espresso text-white' : 'border-stone-200 bg-alabaster text-espresso hover:border-stone-300'
+          }`;
+        });
+        document.getElementById('mode-car-fields').classList.toggle('hidden', mode !== 'car');
+        document.getElementById('mode-pickup-fields').classList.toggle('hidden', mode !== 'pickup');
+        document.getElementById('mode-dinein-fields').classList.toggle('hidden', mode !== 'dinein');
+      }
+
+      function renderCart() {
+        const totalQty = state.cart.reduce((sum, i) => sum + i.qty, 0);
+        const grandTotal = state.cart.reduce((sum, i) => sum + (i.unitPrice * i.qty), 0);
+        // Bahrain 10% VAT inclusive breakdown: VAT = Total - (Total / 1.10)
+        const vatAmount = grandTotal - (grandTotal / 1.10);
+        const subtotalBeforeVat = grandTotal - vatAmount;
+
+        // Update Header & Mobile Bar
+        document.getElementById('header-cart-count').textContent = totalQty;
+        const mobileBar = document.getElementById('mobile-cart-bar');
+        if (totalQty > 0) {
+          mobileBar.classList.remove('hidden');
+          document.getElementById('mobile-cart-count').textContent = totalQty;
+          document.getElementById('mobile-cart-total').textContent = formatBHD(grandTotal);
+        } else {
+          mobileBar.classList.add('hidden');
+        }
+
+        // Update Drawer Items
+        const listEl = document.getElementById('cart-items-container');
+        const formSec = document.getElementById('checkout-form-section');
+        const footerSec = document.getElementById('cart-footer-actions');
+
+        if (!state.cart.length) {
+          listEl.innerHTML = `
+            <div class="text-center py-12 px-4 rounded-2xl bg-alabaster border border-stone-200/70">
+              <div class="text-3xl mb-2">☕</div>
+              <p class="font-bold text-sm text-espresso">Your order is empty</p>
+              <p class="text-xs text-stone-500 mt-1">Explore our specialty coffee, French toast, and cookies to get started.</p>
+            </div>
+          `;
+          formSec.classList.add('hidden');
+          footerSec.classList.add('hidden');
+          return;
+        }
+
+        formSec.classList.remove('hidden');
+        footerSec.classList.remove('hidden');
+
+        listEl.innerHTML = state.cart.map(ci => `
+          <div class="p-3.5 rounded-2xl bg-alabaster border border-stone-200/80 flex items-start justify-between gap-3">
+            <div class="flex-1 min-w-0">
+              <div class="font-bold text-sm text-espresso">${ci.name}</div>
+              ${ci.optionsText ? `<p class="text-[11px] text-stone-500 mt-0.5">${ci.optionsText}</p>` : ''}
+              ${ci.notes ? `<p class="text-[11px] text-caramel mt-0.5 italic">Note: ${ci.notes}</p>` : ''}
+              <div class="mt-2 flex items-center gap-2">
+                <div class="inline-flex items-center bg-white border border-stone-200 rounded-lg">
+                  <button type="button" data-cart-dec="${ci.uid}" class="w-6 h-6 text-xs font-bold hover:bg-stone-100 rounded-s-lg">−</button>
+                  <span class="px-2 text-xs font-bold">${ci.qty}</span>
+                  <button type="button" data-cart-inc="${ci.uid}" class="w-6 h-6 text-xs font-bold hover:bg-stone-100 rounded-e-lg">+</button>
+                </div>
+                <button type="button" data-cart-rem="${ci.uid}" class="text-[11px] font-semibold text-rose-600 hover:underline">Remove</button>
+              </div>
+            </div>
+            <div class="font-bold text-xs text-espresso shrink-0">${formatBHD(ci.unitPrice * ci.qty)}</div>
+          </div>
+        `).join('');
+
+        // Bind cart item controls
+        listEl.querySelectorAll('[data-cart-inc]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const found = state.cart.find(x => x.uid === btn.getAttribute('data-cart-inc'));
+            if (found) { found.qty += 1; renderCart(); }
+          });
+        });
+        listEl.querySelectorAll('[data-cart-dec]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const uid = btn.getAttribute('data-cart-dec');
+            const found = state.cart.find(x => x.uid === uid);
+            if (found) {
+              if (found.qty > 1) found.qty -= 1;
+              else state.cart = state.cart.filter(x => x.uid !== uid);
+              renderCart();
+            }
+          });
+        });
+        listEl.querySelectorAll('[data-cart-rem]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const uid = btn.getAttribute('data-cart-rem');
+            state.cart = state.cart.filter(x => x.uid !== uid);
+            renderCart();
+          });
+        });
+
+        // Update Summary
+        document.getElementById('summary-subtotal').textContent = formatBHD(subtotalBeforeVat);
+        document.getElementById('summary-vat').textContent = formatBHD(vatAmount);
+        document.getElementById('summary-total').textContent = formatBHD(grandTotal);
+      }
+
+      /* ---------- 11. BUILD FORMATTED ORDER RECEIPT (WHATSAPP / SMS / COPY) ---------- */
+      function buildOrderText(compact = false) {
+        const grandTotal = state.cart.reduce((sum, i) => sum + (i.unitPrice * i.qty), 0);
+        const name = document.getElementById('input-cust-name').value.trim() || 'Guest';
+        const phone = document.getElementById('input-cust-phone').value.trim() || 'Not provided';
+        const payment = document.getElementById('input-payment-method').value;
+        const notes = document.getElementById('input-order-notes').value.trim();
+
+        let serviceDetails = '';
+        if (state.serviceMode === 'car') {
+          const car = document.getElementById('input-car-model').value.trim() || 'Not specified';
+          const plate = document.getElementById('input-car-plate').value.trim() || 'Not specified';
+          serviceDetails = `Car-Side Service (${car} | Plate: ${plate})`;
+        } else if (state.serviceMode === 'pickup') {
+          const time = document.getElementById('input-pickup-time').value;
+          serviceDetails = `Takeout / Pickup (${time})`;
+        } else {
+          const table = document.getElementById('input-table-num').value.trim() || 'Any';
+          const party = document.getElementById('input-party-size').value || '2';
+          serviceDetails = `Dine-In (Table: ${table}, Guests: ${party})`;
+        }
+
+        const itemLines = state.cart.map((ci, idx) => {
+          const opts = ci.optionsText ? ` [${ci.optionsText}]` : '';
+          const note = ci.notes ? ` (Note: ${ci.notes})` : '';
+          return `${idx + 1}. ${ci.qty}x ${ci.name}${opts}${note} — ${formatBHD(ci.unitPrice * ci.qty)}`;
+        }).join('\n');
+
+        if (compact) {
+          return `JBR CAFE Order ${state.orderRef}\n${serviceDetails}\n${itemLines}\nTotal: ${formatBHD(grandTotal)} (${payment})\nName: ${name} (${phone})`;
+        }
+
+        return [
+          `*JBR CAFE — New Order ${state.orderRef}*`,
+          `📍 3503, Riffa 935, Bahrain`,
+          `-------------------------`,
+          `*Service:* ${serviceDetails}`,
+          `*Customer:* ${name}`,
+          `*Mobile:* ${phone}`,
+          `*Payment:* ${payment}`,
+          `-------------------------`,
+          `*Items:*`,
+          itemLines,
+          `-------------------------`,
+          `*Grand Total (incl. 10% VAT):* ${formatBHD(grandTotal)}`,
+          notes ? `*Order Notes:* ${notes}` : ''
+        ].filter(Boolean).join('\n');
+      }
+
+      /* ---------- 12. EVENT LISTENERS ---------- */
+      document.getElementById('lang-toggle').addEventListener('click', () => {
+        state.lang = state.lang === 'en' ? 'ar' : 'en';
+        applyLanguage();
+      });
+
+      document.getElementById('menu-search').addEventListener('input', (e) => {
+        state.searchQuery = e.target.value;
+        renderMenuGrid();
+      });
+
+      // Modal events
+      document.getElementById('close-modal-btn').addEventListener('click', closeCustomizeModal);
+      document.getElementById('customize-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'customize-modal') closeCustomizeModal();
+      });
+      document.getElementById('modal-qty-minus').addEventListener('click', () => {
+        if (state.modalConfig.qty > 1) {
+          state.modalConfig.qty -= 1;
+          document.getElementById('modal-qty-val').textContent = state.modalConfig.qty;
+          updateModalPrice();
+        }
+      });
+      document.getElementById('modal-qty-plus').addEventListener('click', () => {
+        state.modalConfig.qty += 1;
+        document.getElementById('modal-qty-val').textContent = state.modalConfig.qty;
+        updateModalPrice();
+      });
+      document.getElementById('modal-add-btn').addEventListener('click', addConfiguredItemToCart);
+
+      // Cart Drawer events
+      document.getElementById('open-cart-btn').addEventListener('click', openCartDrawer);
+      document.getElementById('mobile-open-cart-btn').addEventListener('click', openCartDrawer);
+      document.getElementById('close-cart-btn').addEventListener('click', closeCartDrawer);
+      document.getElementById('cart-drawer-backdrop').addEventListener('click', (e) => {
+        if (e.target.id === 'cart-drawer-backdrop') closeCartDrawer();
+      });
+
+      document.querySelectorAll('.service-mode-btn').forEach(btn => {
+        btn.addEventListener('click', () => setServiceMode(btn.getAttribute('data-mode')));
+      });
+
+      // Checkout Actions
+      document.getElementById('checkout-whatsapp-btn').addEventListener('click', () => {
+        const text = encodeURIComponent(buildOrderText(false));
+        window.open(`https://wa.me/97366759533?text=${text}`, '_blank', 'noopener,noreferrer');
+      });
+
+      document.getElementById('checkout-sms-btn').addEventListener('click', () => {
+        const text = encodeURIComponent(buildOrderText(true));
+        window.location.href = `sms:+97366759533?&body=${text}`;
+      });
+
+      document.getElementById('copy-summary-btn').addEventListener('click', () => {
+        const text = buildOrderText(false);
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast('Order summary copied to clipboard!');
+        } catch (err) {
+          showToast('Could not copy automatically.');
+        }
+      });
+
+      /* ---------- 13. INITIALIZATION ---------- */
+      setServiceMode('car');
+      applyLanguage();
+      renderCart();
+      setInterval(updateBahrainStatus, 60000);
+    })();
+  </script>
+</body>
+</html>
